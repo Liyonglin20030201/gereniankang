@@ -1,0 +1,156 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+.form-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.form-section {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #333333;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  text-align: right;
+}
+
+.form-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  text-align: right;
+}
+
+.form-value:empty::before {
+  content: '请选择';
+  color: #CCCCCC;
+}
+
+.form-arrow {
+  font-size: 36rpx;
+  color: #CCCCCC;
+  margin-left: 8rpx;
+}
+
+.bmi-preview {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-top: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bmi-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.bmi-value-section {
+  display: flex;
+  align-items: baseline;
+}
+
+.bmi-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2E7D32;
+  margin-right: 12rpx;
+}
+
+.bmi-status {
+  font-size: 26rpx;
+}
+
+.allergy-group {
+  width: 100%;
+}
+
+.allergy-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.allergy-item {
+  display: flex;
+  align-items: center;
+  margin-right: 40rpx;
+  margin-bottom: 16rpx;
+}
+
+.allergy-checkbox {
+  transform: scale(0.9);
+}
+
+.allergy-text {
+  font-size: 26rpx;
+  color: #333333;
+  margin-left: 8rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 28rpx;
+  color: #333333;
+  background-color: #FAFAFA;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.textarea-hint {
+  font-size: 22rpx;
+  color: #CCCCCC;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.save-section {
+  margin-top: 40rpx;
+  padding: 0 4rpx;
+}
+
+.save-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 30rpx;
+  border-radius: 45rpx;
+}

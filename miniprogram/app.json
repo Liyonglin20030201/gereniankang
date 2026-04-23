@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/healthRecord/healthRecord",
+    "pages/dailyHealth/dailyHealth",
+    "pages/healthAnalysis/healthAnalysis",
+    "pages/healthPlan/healthPlan",
+    "pages/healthNews/healthNews",
+    "pages/newsDetail/newsDetail",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "个人健康管理",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/dailyHealth/dailyHealth",
+        "text": "每日数据",
+        "iconPath": "images/data.png",
+        "selectedIconPath": "images/data-active.png"
+      },
+      {
+        "pagePath": "pages/healthNews/healthNews",
+        "text": "健康资讯",
+        "iconPath": "images/news.png",
+        "selectedIconPath": "images/news-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}
