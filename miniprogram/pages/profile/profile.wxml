@@ -1,0 +1,93 @@
+<view class="container">
+  <view class="user-card card">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo?.avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <view class="user-name">{{userInfo?.nickName || '用户'}}</view>
+        <view class="user-status">健康管理，每天进步一点点</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="goal-card card" wx:if="{{healthPlan}}">
+    <view class="goal-header">
+      <text class="goal-title">我的健康目标</text>
+      <text class="goal-edit" bindtap="goToHealthPlan">编辑 ›</text>
+    </view>
+    <view class="goal-content">
+      <view class="goal-item">
+        <text class="goal-icon">👣</text>
+        <text class="goal-label">每日步数目标</text>
+        <text class="goal-value">{{healthPlan.stepGoal}} 步</text>
+      </view>
+      <view class="goal-item">
+        <text class="goal-icon">💧</text>
+        <text class="goal-label">每日饮水目标</text>
+        <text class="goal-value">{{healthPlan.waterGoal}} 杯</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="goToHealthRecord">
+      <view class="menu-icon">📋</view>
+      <view class="menu-info">
+        <view class="menu-title">健康档案</view>
+        <view class="menu-subtitle" wx:if="{{healthRecord}}">身高 {{healthRecord.height}}cm · 体重 {{healthRecord.weight}}kg</view>
+        <view class="menu-subtitle" wx:else>点击填写健康档案</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-divider"></view>
+
+    <view class="menu-item" bindtap="goToHealthAnalysis">
+      <view class="menu-icon">📊</view>
+      <view class="menu-info">
+        <view class="menu-title">体征分析</view>
+        <view class="menu-subtitle">查看BMI指数和体重趋势</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-divider"></view>
+
+    <view class="menu-item" bindtap="goToHealthPlan">
+      <view class="menu-icon">🎯</view>
+      <view class="menu-info">
+        <view class="menu-title">健康计划</view>
+        <view class="menu-subtitle">设置步数和饮水目标</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="action-card card">
+    <view class="action-item logout" bindtap="onLogout">
+      <view class="action-icon">🚪</view>
+      <view class="action-title">退出登录</view>
+    </view>
+  </view>
+
+  <view class="danger-card card">
+    <view class="action-item danger" bindtap="onClearData">
+      <view class="action-icon">🗑️</view>
+      <view class="action-title">清空所有数据</view>
+    </view>
+  </view>
+
+  <view class="confirm-mask" wx:if="{{showClearConfirm}}" bindtap="onClearCancel">
+    <view class="confirm-dialog" catchtap="">
+      <view class="confirm-title">确认清空数据？</view>
+      <view class="confirm-content">此操作将删除您所有的健康数据，包括健康档案、每日数据、健康计划等，且数据删除后不可恢复。</view>
+      <view class="confirm-buttons">
+        <button class="confirm-btn cancel" bindtap="onClearCancel">取消</button>
+        <button class="confirm-btn confirm" bindtap="onClearConfirm">确认清空</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">个人健康管理 v1.0.0</text>
+  </view>
+</view>

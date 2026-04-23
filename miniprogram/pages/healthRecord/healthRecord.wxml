@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">身高 (cm)</view>
+        <input class="form-input" type="number" value="{{healthRecord.height}}" placeholder="请输入身高" bindinput="onHeightInput" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">体重 (kg)</view>
+        <input class="form-input" type="number" value="{{healthRecord.weight}}" placeholder="请输入体重" bindinput="onWeightInput" />
+      </view>
+
+      <view class="bmi-preview" wx:if="{{bmiStatus}}">
+        <view class="bmi-label">BMI指数</view>
+        <view class="bmi-value-section">
+          <text class="bmi-number">{{bmiStatus.bmi}}</text>
+          <text class="bmi-status" style="color: {{bmiStatus.color}}">{{bmiStatus.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">血型信息</view>
+      
+      <picker mode="selector" range="{{bloodTypeOptions}}" bindchange="onBloodTypeChange">
+        <view class="form-item">
+          <view class="form-label">血型</view>
+          <view class="form-value">{{healthRecord.bloodType || '请选择血型'}}</view>
+          <view class="form-arrow">›</view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">过敏史</view>
+      
+      <checkbox-group class="allergy-group" bindchange="onAllergyChange">
+        <view class="allergy-list">
+          <label class="allergy-item" wx:for="{{allergyOptions}}" wx:key="index">
+            <checkbox class="allergy-checkbox" value="{{item}}" checked="{{selectedAllergies.indexOf(item) > -1}}" />
+            <text class="allergy-text">{{item}}</text>
+          </label>
+        </view>
+      </checkbox-group>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">既往病史</view>
+      
+      <view class="form-item">
+        <textarea class="form-textarea" value="{{healthRecord.medicalHistory}}" placeholder="请输入既往病史（选填）" bindinput="onMedicalHistoryInput" maxlength="500" />
+        <view class="textarea-hint">最多500字</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="save-section">
+    <button class="save-btn btn-primary" bindtap="onSave">保存健康档案</button>
+  </view>
+</view>

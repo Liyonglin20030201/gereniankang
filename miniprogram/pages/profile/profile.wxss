@@ -1,0 +1,254 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.user-card {
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  padding: 40rpx 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-right: 24rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+.user-status {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.goal-card {
+  padding: 24rpx;
+  margin-top: 20rpx;
+}
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.goal-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.goal-edit {
+  font-size: 24rpx;
+  color: #4CAF50;
+}
+
+.goal-content {
+  display: flex;
+}
+
+.goal-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.goal-item:first-child {
+  border-right: 1rpx solid #F0F0F0;
+}
+
+.goal-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.goal-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.goal-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.menu-card {
+  padding: 0;
+  overflow: hidden;
+  margin-top: 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.menu-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #CCCCCC;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background-color: #F0F0F0;
+  margin: 0 24rpx;
+}
+
+.action-card {
+  padding: 0;
+  overflow: hidden;
+  margin-top: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.action-title {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.action-item.logout .action-title {
+  color: #F44336;
+}
+
+.danger-card {
+  padding: 0;
+  overflow: hidden;
+  margin-top: 20rpx;
+  background-color: #FFEBEE;
+}
+
+.danger-card .action-title {
+  color: #F44336;
+}
+
+.confirm-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.confirm-dialog {
+  width: 560rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin: 0 40rpx;
+}
+
+.confirm-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.confirm-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+}
+
+.confirm-buttons {
+  display: flex;
+}
+
+.confirm-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+  border: none;
+}
+
+.confirm-btn.cancel {
+  background-color: #F5F5F5;
+  color: #666666;
+  margin-right: 20rpx;
+}
+
+.confirm-btn.confirm {
+  background-color: #F44336;
+  color: #ffffff;
+}
+
+.confirm-btn::after {
+  border: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #CCCCCC;
+}
