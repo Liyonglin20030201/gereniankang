@@ -5,6 +5,7 @@ const util = require('../../utils/util.js')
 Page({
   data: {
     selectedDate: util.getToday(),
+    showDatePicker: false,
     todayData: {
       steps: 0,
       sleepHours: 0,
@@ -110,7 +111,8 @@ Page({
   onDateChange: function (e) {
     const date = e.detail.value
     this.setData({
-      selectedDate: date
+      selectedDate: date,
+      showDatePicker: false
     })
     this.loadData()
   },

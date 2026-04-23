@@ -1,4 +1,17 @@
+const app = getApp()
+
 const callCloudFunction = async (name, data = {}) => {
+  const openid = await app.waitForOpenid()
+  
+  if (!openid && name !== 'login') {
+    console.error('未获取到openid，无法调用云函数:', name)
+    return { 
+      success: false, 
+      errMsg: '登录状态异常，请重新授权登录',
+      needLogin: true
+    }
+  }
+
   try {
     const result = await wx.cloud.callFunction({
       name: name,

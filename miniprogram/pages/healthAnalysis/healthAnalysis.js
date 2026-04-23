@@ -91,7 +91,7 @@ Page({
         healthRecord,
         bmi,
         bmiStatus,
-        bmiIndicatorPosition: bmiIndicatorPosition.toFixed(2),
+        bmiIndicatorPosition: Math.round(bmiIndicatorPosition),
         weightHistory,
         weightTrend
       })

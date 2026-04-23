@@ -85,6 +85,7 @@
   align-items: center;
   z-index: 10;
   transition: left 0.3s ease;
+  transform: translateX(-50%);
 }
 
 .indicator-arrow {
