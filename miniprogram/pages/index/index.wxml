@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="greeting-card card">
+    <view class="greeting-header">
+      <text class="greeting">你好，{{userInfo.nickName || '用户'}}</text>
+      <text class="date">{{todayDate}}</text>
+    </view>
+    <view class="greeting-tip">开始记录今天的健康数据吧</view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card card" bindtap="goToDailyHealth">
+      <view class="action-icon steps">🚶</view>
+      <view class="action-text">每日数据</view>
+    </view>
+    <view class="action-card card" bindtap="goToHealthRecord">
+      <view class="action-icon record">📋</view>
+      <view class="action-text">健康档案</view>
+    </view>
+    <view class="action-card card" bindtap="goToHealthAnalysis">
+      <view class="action-icon analysis">📊</view>
+      <view class="action-text">体征分析</view>
+    </view>
+    <view class="action-card card" bindtap="goToHealthPlan">
+      <view class="action-icon plan">🎯</view>
+      <view class="action-text">健康计划</view>
+    </view>
+  </view>
+
+  <view class="progress-section">
+    <view class="section-header">
+      <text class="section-title">今日进度</text>
+    </view>
+
+    <view class="progress-cards">
+      <view class="progress-card card">
+        <view class="progress-icon steps">👣</view>
+        <view class="progress-info">
+          <view class="progress-label">步数目标</view>
+          <view class="progress-value">
+            <text class="current">{{todayData?.steps || 0}}</text>
+            <text class="separator">/</text>
+            <text class="target">{{healthPlan?.stepGoal || 8000}}</text>
+            <text class="unit">步</text>
+          </view>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill steps" style="width: {{stepProgress}}%"></view>
+        </view>
+        <view class="progress-percent">{{stepProgress}}%</view>
+      </view>
+
+      <view class="progress-card card">
+        <view class="progress-icon water">💧</view>
+        <view class="progress-info">
+          <view class="progress-label">饮水目标</view>
+          <view class="progress-value">
+            <text class="current">{{todayData?.waterCups || 0}}</text>
+            <text class="separator">/</text>
+            <text class="target">{{healthPlan?.waterGoal || 8}}</text>
+            <text class="unit">杯</text>
+          </view>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill water" style="width: {{waterProgress}}%"></view>
+        </view>
+        <view class="progress-percent">{{waterProgress}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bmi-section" wx:if="{{healthRecord?.height && healthRecord?.weight}}">
+    <view class="section-header">
+      <text class="section-title">BMI指数</text>
+    </view>
+    <view class="bmi-card card" bindtap="goToHealthAnalysis">
+      <view class="bmi-icon">🏃</view>
+      <view class="bmi-info">
+        <view class="bmi-value">{{bmiStatus.bmi}}</view>
+        <view class="bmi-status" style="color: {{bmiStatus.color}}">{{bmiStatus.text}}</view>
+      </view>
+      <view class="bmi-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="news-section">
+    <view class="section-header" bindtap="goToHealthNews">
+      <text class="section-title">健康资讯</text>
+      <text class="more">查看更多 ›</text>
+    </view>
+    <view class="news-placeholder card">
+      <text class="placeholder-text">点击查看最新健康资讯</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,108 @@
+<view class="container">
+  <view class="progress-section">
+    <view class="section-header">
+      <text class="section-title">今日完成情况</text>
+    </view>
+
+    <view class="progress-cards">
+      <view class="progress-card card">
+        <view class="progress-header">
+          <text class="progress-icon steps">👣</text>
+          <text class="progress-title">步数目标</text>
+        </view>
+        <view class="progress-value-section">
+          <text class="current-value">{{todayData?.steps || 0}}</text>
+          <text class="separator">/</text>
+          <text class="target-value">{{healthPlan.stepGoal}} 步</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill steps" style="width: {{stepProgress}}%"></view>
+        </view>
+        <view class="progress-status">
+          <view class="status-badge {{stepCompleted ? 'success' : 'pending'}}">
+            {{stepCompleted ? '已达标 ✓' : '未达标'}}
+          </view>
+          <text class="progress-percent">{{stepProgress}}%</text>
+        </view>
+      </view>
+
+      <view class="progress-card card">
+        <view class="progress-header">
+          <text class="progress-icon water">💧</text>
+          <text class="progress-title">饮水目标</text>
+        </view>
+        <view class="progress-value-section">
+          <text class="current-value">{{todayData?.waterCups || 0}}</text>
+          <text class="separator">/</text>
+          <text class="target-value">{{healthPlan.waterGoal}} 杯</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill water" style="width: {{waterProgress}}%"></view>
+        </view>
+        <view class="progress-status">
+          <view class="status-badge {{waterCompleted ? 'success' : 'pending'}}">
+            {{waterCompleted ? '已达标 ✓' : '未达标'}}
+          </view>
+          <text class="progress-percent">{{waterProgress}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-card card">
+    <view class="form-section">
+      <view class="section-title">设置目标</view>
+
+      <view class="goal-item">
+        <view class="goal-label">
+          <text class="goal-icon">👣</text>
+          <text class="goal-name">每日步数目标</text>
+        </view>
+        <view class="goal-input-section">
+          <input class="goal-input" type="number" value="{{healthPlan.stepGoal}}" bindinput="onStepGoalInput" />
+          <text class="goal-unit">步</text>
+        </view>
+        <view class="preset-list">
+          <view class="preset-item {{healthPlan.stepGoal === item ? 'active' : ''}}" wx:for="{{presetSteps}}" wx:key="index" data-value="{{item}}" bindtap="onPresetStepTap">
+            {{item}}
+          </view>
+        </view>
+      </view>
+
+      <view class="goal-item">
+        <view class="goal-label">
+          <text class="goal-icon">💧</text>
+          <text class="goal-name">每日饮水目标</text>
+        </view>
+        <view class="goal-input-section">
+          <input class="goal-input" type="number" value="{{healthPlan.waterGoal}}" bindinput="onWaterGoalInput" />
+          <text class="goal-unit">杯</text>
+        </view>
+        <view class="preset-list">
+          <view class="preset-item {{healthPlan.waterGoal === item ? 'active' : ''}}" wx:for="{{presetWaters}}" wx:key="index" data-value="{{item}}" bindtap="onPresetWaterTap">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tips-section">
+      <view class="tips-title">💡 健康小贴士</view>
+      <view class="tips-content">
+        <text class="tip-text">• 成年人每日建议步数为6000-10000步</text>
+        <text class="tip-text">• 成年人每日建议饮水量为8-10杯（约1500-2000ml）</text>
+        <text class="tip-text">• 目标设置应根据个人实际情况调整</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="save-section">
+    <button class="save-btn btn-primary" bindtap="onSave">保存健康计划</button>
+  </view>
+
+  <view class="action-section">
+    <button class="action-btn btn-outline" bindtap="goToDailyHealth">
+      去记录今日数据
+    </button>
+  </view>
+</view>
