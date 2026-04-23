@@ -1,14 +1,12 @@
 <view class="container">
-  <view class="date-selector card" bindtap="onDateTap">
-    <view class="date-label">选择日期</view>
-    <view class="date-value">
-      <text>{{selectedDate}}</text>
-      <text class="date-arrow">›</text>
+  <picker mode="date" value="{{selectedDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDateChange" bindcancel="onDateCancel">
+    <view class="date-selector card">
+      <view class="date-label">选择日期</view>
+      <view class="date-value">
+        <text>{{selectedDate}}</text>
+        <text class="date-arrow">›</text>
+      </view>
     </view>
-  </view>
-
-  <picker wx:if="{{showDatePicker}}" mode="date" value="{{selectedDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDateChange" bindcancel="onDateCancel">
-    <view class="picker-mask"></view>
   </picker>
 
   <view class="progress-section">

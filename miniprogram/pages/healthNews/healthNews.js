@@ -56,7 +56,10 @@ Page({
     cloudApi.getHealthNewsList(this.data.page, this.data.pageSize)
       .then(result => {
         if (result.success) {
-          const newList = result.data || []
+          const newList = (result.data || []).map(item => ({
+            ...item,
+            formattedTime: this.formatTime(item.createTime)
+          }))
           const total = result.total || 0
           
           let hasMore = this.data.page * this.data.pageSize < total

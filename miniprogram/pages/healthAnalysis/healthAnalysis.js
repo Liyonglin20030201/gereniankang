@@ -7,6 +7,7 @@ Page({
     healthRecord: null,
     bmi: null,
     bmiStatus: null,
+    bmiIndicatorPosition: 0,
     weightHistory: [],
     bmiScale: [
       { label: '偏瘦', min: 0, max: 18.5, color: '#FF9800' },
@@ -72,10 +73,25 @@ Page({
         }
       }
 
+      let bmiIndicatorPosition = 0
+      if (bmi) {
+        const bmiNum = parseFloat(bmi)
+        if (bmiNum <= 18.5) {
+          bmiIndicatorPosition = (bmiNum / 18.5) * 25
+        } else if (bmiNum < 24) {
+          bmiIndicatorPosition = 25 + ((bmiNum - 18.5) / 5.5) * 25
+        } else if (bmiNum < 28) {
+          bmiIndicatorPosition = 50 + ((bmiNum - 24) / 4) * 25
+        } else {
+          bmiIndicatorPosition = Math.min(100, 75 + ((bmiNum - 28) / 22) * 25)
+        }
+      }
+
       this.setData({
         healthRecord,
         bmi,
         bmiStatus,
+        bmiIndicatorPosition: bmiIndicatorPosition.toFixed(2),
         weightHistory,
         weightTrend
       })

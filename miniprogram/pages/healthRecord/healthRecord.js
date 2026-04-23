@@ -14,7 +14,6 @@ Page({
     bloodTypeOptions: ['A', 'B', 'AB', 'O', '未知'],
     allergyOptions: ['花粉', '海鲜', '牛奶', '坚果', '药物', '其他'],
     selectedAllergies: [],
-    showBloodTypePicker: false,
     bmiStatus: null
   },
 
@@ -71,23 +70,10 @@ Page({
     this.calculateBMI()
   },
 
-  onBloodTypeTap: function () {
-    this.setData({
-      showBloodTypePicker: true
-    })
-  },
-
   onBloodTypeChange: function (e) {
     const index = e.detail.value
     this.setData({
-      'healthRecord.bloodType': this.data.bloodTypeOptions[index],
-      showBloodTypePicker: false
-    })
-  },
-
-  onBloodTypeCancel: function () {
-    this.setData({
-      showBloodTypePicker: false
+      'healthRecord.bloodType': this.data.bloodTypeOptions[index]
     })
   },
 

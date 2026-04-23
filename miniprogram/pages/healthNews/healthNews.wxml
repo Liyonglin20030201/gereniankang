@@ -6,7 +6,7 @@
         <view class="news-summary">{{item.summary}}</view>
         <view class="news-meta">
           <text class="news-author">{{item.author || '健康小编'}}</text>
-          <text class="news-time">{{item.createTime}}</text>
+          <text class="news-time">{{item.formattedTime || item.createTime}}</text>
         </view>
       </view>
       <view class="news-cover" wx:if="{{item.coverImage}}">

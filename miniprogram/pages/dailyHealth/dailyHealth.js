@@ -19,7 +19,6 @@ Page({
     stepProgress: 0,
     waterProgress: 0,
     historyList: [],
-    showDatePicker: false,
     minDate: null,
     maxDate: null
   },
@@ -108,25 +107,12 @@ Page({
     wx.hideLoading()
   },
 
-  onDateTap: function () {
-    this.setData({
-      showDatePicker: true
-    })
-  },
-
   onDateChange: function (e) {
     const date = e.detail.value
     this.setData({
-      selectedDate: date,
-      showDatePicker: false
+      selectedDate: date
     })
     this.loadData()
-  },
-
-  onDateCancel: function () {
-    this.setData({
-      showDatePicker: false
-    })
   },
 
   onStepsInput: function (e) {
