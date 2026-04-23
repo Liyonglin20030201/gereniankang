@@ -1,0 +1,232 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+.greeting-card {
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  color: #ffffff;
+  padding: 30rpx;
+}
+
+.greeting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.greeting {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.date {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.greeting-tip {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 20rpx 0;
+}
+
+.action-card {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-card:nth-child(odd) {
+  margin-right: 4%;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon.steps {
+  background-color: #E8F5E9;
+}
+
+.action-icon.record {
+  background-color: #FFF3E0;
+}
+
+.action-icon.analysis {
+  background-color: #E3F2FD;
+}
+
+.action-icon.plan {
+  background-color: #FCE4EC;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 0 4rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.more {
+  font-size: 26rpx;
+  color: #4CAF50;
+}
+
+.progress-cards {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.progress-card {
+  width: 48%;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.progress-card:nth-child(odd) {
+  margin-right: 4%;
+}
+
+.progress-icon {
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.progress-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.progress-value {
+  font-size: 28rpx;
+}
+
+.current {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.separator {
+  color: #999999;
+  margin: 0 4rpx;
+}
+
+.target {
+  color: #999999;
+}
+
+.unit {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #EEEEEE;
+  border-radius: 6rpx;
+  margin-top: 16rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.steps {
+  background: linear-gradient(90deg, #4CAF50 0%, #66BB6A 100%);
+}
+
+.progress-fill.water {
+  background: linear-gradient(90deg, #2196F3 0%, #42A5F5 100%);
+}
+
+.progress-percent {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+  text-align: right;
+}
+
+.bmi-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.bmi-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #F5F5F5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bmi-info {
+  flex: 1;
+}
+
+.bmi-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.bmi-status {
+  font-size: 26rpx;
+}
+
+.bmi-arrow {
+  font-size: 40rpx;
+  color: #CCCCCC;
+}
+
+.news-placeholder {
+  text-align: center;
+  padding: 40rpx;
+  background-color: #FAFAFA;
+  border: 2rpx dashed #EEEEEE;
+}
+
+.placeholder-text {
+  font-size: 26rpx;
+  color: #999999;
+}

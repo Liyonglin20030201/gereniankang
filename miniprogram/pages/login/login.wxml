@@ -1,0 +1,33 @@
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo">
+      <text class="logo-icon">💚</text>
+    </view>
+    <view class="app-name">个人健康管理</view>
+    <view class="app-desc">记录健康生活，守护每一天</view>
+  </view>
+
+  <view class="login-section" wx:if="{{!isLoggedIn}}">
+    <button wx:if="{{canIUseGetUserProfile}}" class="login-btn" bindtap="getUserProfile" type="primary">
+      <text class="btn-icon">👤</text>
+      微信一键登录
+    </button>
+    <button wx:else open-type="getUserInfo" bindgetuserinfo="getUserInfo" class="login-btn" type="primary">
+      <text class="btn-icon">👤</text>
+      微信一键登录
+    </button>
+    <view class="privacy-tips">
+      <text class="muted-text">登录即表示同意</text>
+      <text class="link-text">《用户协议》</text>
+      <text class="muted-text">和</text>
+      <text class="link-text">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="logged-section" wx:if="{{isLoggedIn}}">
+    <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="user-name">{{userInfo.nickName}}</view>
+    <view class="login-success-text">登录成功</view>
+    <view class="redirect-tip">正在跳转到首页...</view>
+  </view>
+</view>

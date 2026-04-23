@@ -1,0 +1,110 @@
+<view class="container">
+  <view class="bmi-card card" wx:if="{{healthRecord?.height && healthRecord?.weight}}">
+    <view class="bmi-header">
+      <text class="bmi-title">BMI指数</text>
+      <text class="bmi-update-time">基于健康档案数据</text>
+    </view>
+    
+    <view class="bmi-value-section">
+      <text class="bmi-number">{{bmiStatus.bmi}}</text>
+      <view class="bmi-status-badge" style="background-color: {{bmiStatus.color}}20; color: {{bmiStatus.color}}">
+        {{bmiStatus.text}}
+      </view>
+    </view>
+
+    <view class="bmi-scale">
+      <view class="scale-bar">
+        <view class="scale-segment underweight" style="width: 25%"></view>
+        <view class="scale-segment normal" style="width: 25%"></view>
+        <view class="scale-segment overweight" style="width: 25%"></view>
+        <view class="scale-segment obese" style="width: 25%"></view>
+        <view class="scale-indicator" style="left: calc({{bmiIndicatorPosition}}% - 16rpx);">
+          <view class="indicator-arrow"></view>
+          <view class="indicator-dot"></view>
+        </view>
+      </view>
+      <view class="scale-labels">
+        <view class="scale-label">
+          <text class="label-name">偏瘦</text>
+          <text class="label-value">0-18.5</text>
+        </view>
+        <view class="scale-label">
+          <text class="label-name">正常</text>
+          <text class="label-value">18.5-24</text>
+        </view>
+        <view class="scale-label">
+          <text class="label-name">偏胖</text>
+          <text class="label-value">24-28</text>
+        </view>
+        <view class="scale-label">
+          <text class="label-name">肥胖</text>
+          <text class="label-value">28+</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bmi-tips">
+      <view class="tip-item" wx:if="{{bmiStatus.text === '偏瘦'}}">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">您的体重偏轻，建议适当增加营养摄入，保持规律作息。</text>
+      </view>
+      <view class="tip-item" wx:if="{{bmiStatus.text === '正常'}}">
+        <text class="tip-icon">✅</text>
+        <text class="tip-text">恭喜！您的体重处于正常范围，继续保持健康的生活方式。</text>
+      </view>
+      <view class="tip-item" wx:if="{{bmiStatus.text === '偏胖'}}">
+        <text class="tip-icon">⚠️</text>
+        <text class="tip-text">您的体重偏重，建议适当增加运动，注意控制饮食。</text>
+      </view>
+      <view class="tip-item" wx:if="{{bmiStatus.text === '肥胖'}}">
+        <text class="tip-icon">🚨</text>
+        <text class="tip-text">您的体重超标较多，建议咨询医生，制定科学的减重计划。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="no-data-card card" wx:else>
+    <view class="no-data-icon">📊</view>
+    <view class="no-data-title">暂无BMI数据</view>
+    <view class="no-data-tip">请先在健康档案中填写身高和体重</view>
+    <button class="go-record-btn btn-primary" bindtap="goToHealthRecord">去填写健康档案</button>
+  </view>
+
+  <view class="weight-section" wx:if="{{weightHistory.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">体重变化趋势</text>
+    </view>
+    
+    <view class="trend-card card">
+      <view class="trend-header">
+        <view class="trend-info">
+          <text class="trend-label">最近{{weightHistory.length}}天</text>
+          <view class="trend-value" wx:if="{{weightTrend}}">
+            <text class="trend-number {{weightTrend.direction}}">{{weightTrend.value}} kg</text>
+            <text class="trend-label">{{weightTrend.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="weight-list">
+        <view class="weight-item" wx:for="{{weightHistory}}" wx:key="_id">
+          <view class="weight-date">{{item.date}}</view>
+          <view class="weight-data">
+            <text class="weight-value">{{item.weight}} kg</text>
+            <view class="weight-change" wx:if="{{index > 0}}">
+              <text class="{{item.weight - weightHistory[index-1].weight >= 0 ? 'up' : 'down'}}">
+                {{item.weight - weightHistory[index-1].weight >= 0 ? '+' : ''}}{{(item.weight - weightHistory[index-1].weight).toFixed(1)}} kg
+              </text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section">
+    <button class="action-btn btn-outline" bindtap="goToDailyHealth">
+      去记录今日数据
+    </button>
+  </view>
+</view>
